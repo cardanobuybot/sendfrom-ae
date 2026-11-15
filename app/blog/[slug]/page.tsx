@@ -7,6 +7,7 @@ import FAQ from "@/components/FAQ";
 import RevolutStatus from "@/components/RevolutStatus";
 import IndependentBanner from "@/components/IndependentBanner";
 import AffiliateButton from "@/components/AffiliateButton";
+import RevolutCTA from "@/components/RevolutCTA";
 import DataDisclaimer from "@/components/DataDisclaimer";
 import AuthorByline, { authorJsonLd } from "@/components/AuthorByline";
 
@@ -74,6 +75,7 @@ export default async function PostPage(
           if (b.kind === "note") return (
             <aside key={i} className="card p-4 text-sm">{b.text}</aside>
           );
+          if (b.kind === "cta") return <RevolutCTA key={i} label={b.label} />;
           return <p key={i}>{b.text}</p>;
         })}
       </div>

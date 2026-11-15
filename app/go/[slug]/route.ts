@@ -22,9 +22,17 @@ export async function GET(
   if (!url) {
     return NextResponse.redirect(new URL("/", _req.nextUrl.origin), 307);
   }
+  const referer = _req.headers.get("referer") ?? "";
+  let source = "";
+  try {
+    source = referer ? new URL(referer).pathname : "";
+  } catch { /* noop */ }
   after(() => {
-    // Fire-and-forget analytics event. Do NOT block the redirect on it.
-    track("affiliate_click", { slug }).catch(() => { /* noop */ });
+    // Fire-and-forget analytics events. Do NOT block the redirect on them.
+    track("affiliate_click", { slug, source }).catch(() => { /* noop */ });
+    if (slug === "revolut") {
+      track("revolut_ref_click", { source }).catch(() => { /* noop */ });
+    }
   });
   return NextResponse.redirect(url, 302);
 }

@@ -25,7 +25,8 @@ export type BlogBlock =
   | { kind: "h2"; text: string }
   | { kind: "ul"; items: string[] }
   | { kind: "ol"; items: string[] }
-  | { kind: "note"; text: string };
+  | { kind: "note"; text: string }
+  | { kind: "cta"; label?: string };
 
 // -------------------------------------------------------------------
 // POSTS
@@ -182,6 +183,7 @@ export const posts: BlogPost[] = [
     ],
     body: [
       { kind: "p", text: "'When will Revolut open in the UAE?' is the question we get most often. The honest answer is that Revolut itself has only committed to 'late 2026'. There is no specific day published. Anything more precise you have seen online is unsourced." },
+      { kind: "cta", label: "Get Revolut" },
       { kind: "p", text: "Instead of guessing at a date, it is more useful to know which regulatory boxes still need to be ticked, what could delay the launch, and how you will actually find out." },
 
       { kind: "h2", text: "The short answer" },
@@ -222,6 +224,7 @@ export const posts: BlogPost[] = [
 
       { kind: "h2", text: "What to do until then" },
       { kind: "p", text: "Set up the alternatives that are already live. Wise, Remitly and WorldRemit will still be relevant once Revolut arrives, because no single app is best on every corridor and every delivery method. Building the muscle of 'compare three apps for two minutes before pressing Send' is the single biggest thing you can do to spend less on transfers over a year." },
+      { kind: "cta", label: "Get Revolut" },
     ],
   },
 
@@ -255,6 +258,7 @@ export const posts: BlogPost[] = [
       { kind: "p", text: "Wise is live. UAE residents can sign up with an Emirates ID and send money out of the UAE to bank accounts, mobile wallets and (in some corridors) cash pickup." },
       { kind: "p", text: "Revolut is not live for UAE residents. It has the necessary CBUAE licences (SVF and Retail Payment Services Category II, granted 17 June 2026), plus an in-principle VARA approval for crypto (15 July 2026). The consumer app opens later in 2026." },
       { kind: "p", text: "That single fact settles most 'which one should I pick' questions today: Wise, because it is the only one you can actually use." },
+      { kind: "cta" },
 
       { kind: "h2", text: "How each handles the exchange rate" },
       { kind: "p", text: "Wise's core promise is the mid-market rate — the same rate you see on Google, with no hidden markup. The way Wise makes money is a flat fee shown separately, in AED, before you press Send." },
@@ -277,6 +281,8 @@ export const posts: BlogPost[] = [
 
       { kind: "h2", text: "Which one to watch" },
       { kind: "p", text: "Revolut, once it opens the UAE consumer app. The pricing and feature list at launch will tell you whether it beats Wise on rate, matches it on transparency, or offers a wider product bundle in exchange for a slightly worse rate." },
+
+      { kind: "cta" },
 
       { kind: "h2", text: "A note on independence" },
       { kind: "p", text: "sendfrom.ae is not affiliated with either Revolut or Wise. Where we earn a commission, we mark it — see our affiliate disclosure. Rankings on this site are based on published fees, exchange-rate policies and delivery methods, not on payouts." },

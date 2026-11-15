@@ -21,9 +21,9 @@ export const partners: Record<string, PartnerLink> = {
     slug: "revolut",
     name: "Revolut",
     affiliate: true,
-    url: "https://www.revolut.com/",
-    // TODO: replace with your affiliate link once Revolut UAE affiliate program opens
-    note: "UAE launch expected late 2026 — no affiliate program yet.",
+    url:
+      process.env.REVOLUT_REF_URL ??
+      "https://revolut.com/referral/?referral-code=pavelsoys!NOV1-26-AR-H1",
   },
   wise: {
     slug: "wise",

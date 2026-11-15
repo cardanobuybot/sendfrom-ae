@@ -23,7 +23,7 @@ export default function AffiliateButton({
       <Link
         href={`/go/${slug}`}
         className={"btn btn-primary " + (className ?? "")}
-        rel="sponsored nofollow"
+        rel="sponsored nofollow noopener"
         target="_blank"
       >
         {label}

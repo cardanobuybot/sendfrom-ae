@@ -7,7 +7,7 @@ import { getProvider } from "@/config/providers";
 import IndependentBanner from "@/components/IndependentBanner";
 import RevolutStatus from "@/components/RevolutStatus";
 import RevolutNotify from "@/components/RevolutNotify";
-import AffiliateButton from "@/components/AffiliateButton";
+import RevolutCTA from "@/components/RevolutCTA";
 import FAQ from "@/components/FAQ";
 import DataDisclaimer from "@/components/DataDisclaimer";
 import AuthorByline, { authorJsonLd } from "@/components/AuthorByline";
@@ -70,6 +70,8 @@ export default function RevolutPillar() {
 
       <RevolutStatus />
 
+      <RevolutCTA />
+
       <h2 className="text-2xl font-bold mt-10">Planned at launch</h2>
       <p className="mt-2 leading-relaxed">
         Based on Revolut's public statements, the initial UAE product is expected to include:
@@ -121,10 +123,9 @@ export default function RevolutPillar() {
         ))}
       </ul>
 
-      <div className="mt-10 flex flex-wrap gap-3">
-        <AffiliateButton slug="revolut">
-          Get notified about Revolut UAE
-        </AffiliateButton>
+      <RevolutCTA />
+
+      <div className="mt-6 flex flex-wrap gap-3">
         <Link href="/how-we-compare" className="btn">How we compare</Link>
       </div>
 
