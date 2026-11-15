@@ -3,6 +3,10 @@ import { after } from "next/server";
 import { resolvePartnerUrl } from "@/config/partners";
 import { track } from "@vercel/analytics/server";
 
+// Read env + track per-request, never cache the redirect.
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 /**
  * Affiliate redirect. All outbound affiliate traffic goes through this route
  * so we can:
