@@ -25,8 +25,8 @@ export default function Footer() {
         <p className="max-w-prose">
           {site.name} is an independent guide. We are not a money-transfer service.
           We do not hold or move funds. Content here is general information only,
-          not financial advice. We may earn a commission if you use some of the
-          links on this site — see our{" "}
+          not financial advice. We may earn a commission from Wise, Revolut,
+          Remitly and WorldRemit links on this site — see our{" "}
           <Link href="/affiliate-disclosure" className="underline">affiliate disclosure</Link>.
         </p>
         <p className="mt-4 text-xs opacity-70">© {new Date().getFullYear()} {site.name}. All product names are trademarks of their respective owners.</p>

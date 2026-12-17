@@ -24,6 +24,14 @@ export default function Page() {
         <li>Every provider page carries a banner reminding you that the page is an independent guide and may contain affiliate links.</li>
       </ul>
 
+      <h2 className="text-2xl font-bold mt-8">Which providers are affiliate partners</h2>
+      <p className="mt-2 leading-relaxed">
+        We may earn a commission from the following providers if you sign up
+        through our links: Wise, Revolut, Remitly and WorldRemit. Western
+        Union, Al Ansari Exchange and LuLu Exchange are not affiliate
+        partners — we link to their official sites directly.
+      </p>
+
       <h2 className="text-2xl font-bold mt-8">Does the commission change your fees?</h2>
       <p className="mt-2 leading-relaxed">
         No. The provider pays us a commission out of their own margin — you

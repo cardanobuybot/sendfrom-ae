@@ -29,8 +29,7 @@ export const partners: Record<string, PartnerLink> = {
     slug: "wise",
     name: "Wise",
     affiliate: true,
-    // TODO: replace with your Wise affiliate/referral link
-    url: "https://wise.com/",
+    url: "https://wise.prf.hn/click/camref:1011l6z6wX",
   },
   remitly: {
     slug: "remitly",
