@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/pageMetadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -21,19 +22,16 @@ export async function generateMetadata(
   const { slug } = await params;
   const p = getPost(slug);
   if (!p) return {};
-  return {
-    title: p.title,
+  return pageMetadata({
+    title: p.slug === "use-revolut-card-in-dubai"
+      ? "Using a Revolut Card in Dubai — ATMs, AED and Fees"
+      : p.title,
     description: p.description,
-    alternates: { canonical: `${site.url}/blog/${p.slug}` },
-    openGraph: {
-      title: `${p.title} · ${site.name}`,
-      description: p.description,
-      url: `${site.url}/blog/${p.slug}`,
-      type: "article",
-      publishedTime: p.date,
-      modifiedTime: p.dateModified ?? p.date,
-    },
-  };
+    url: `${site.url}/blog/${p.slug}`,
+    type: "article",
+    publishedTime: p.date,
+    modifiedTime: p.dateModified ?? p.date,
+  });
 }
 
 export default async function PostPage(
@@ -141,13 +139,15 @@ export default async function PostPage(
             "@context": "https://schema.org",
             "@type": "Article",
             headline: p.title,
+            url: `${site.url}/blog/${p.slug}`,
+            inLanguage: "en",
             description: p.description,
             datePublished: p.date,
             dateModified: p.dateModified ?? p.date,
             author: authorJsonLd(),
             publisher: { "@type": "Organization", name: site.name, url: site.url },
             mainEntityOfPage: { "@type": "WebPage", "@id": `${site.url}/blog/${p.slug}` },
-          }),
+          }).replace(/</g, "\\u003c"),
         }}
       />
     </article>

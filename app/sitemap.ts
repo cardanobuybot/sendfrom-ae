@@ -5,10 +5,10 @@ import { corridors } from "@/config/corridors";
 import { posts } from "@/config/blog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date().toISOString();
+  // Only publish modification dates tied to editorial changes.
   const base = site.url;
   const staticPages = [
-    "",
+    "/",
     "/compare",
     "/blog",
     "/about",
@@ -22,9 +22,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...staticPages.map((p) => ({
       url: `${base}${p}`,
-      lastModified: now,
       changeFrequency: "weekly" as const,
-      priority: p === "" ? 1 : 0.7,
+      priority: p === "/" ? 1 : 0.7,
     })),
     ...providers.map((p) => ({
       url: `${base}/${p.slug}`,
@@ -34,13 +33,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...corridors.map((c) => ({
       url: `${base}/${c.slug}`,
-      lastModified: now,
       changeFrequency: "weekly" as const,
       priority: 0.8,
     })),
     ...posts.map((p) => ({
       url: `${base}/blog/${p.slug}`,
-      lastModified: p.date,
+      lastModified: p.dateModified ?? p.date,
       changeFrequency: "monthly" as const,
       priority: 0.6,
     })),

@@ -34,8 +34,11 @@ export const metadata: Metadata = {
     ],
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
   },
-  alternates: { canonical: site.url },
-  robots: { index: true, follow: true },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large" },
+  },
   // Google Search Console placeholder — replace once you claim the site
   verification: site.googleSiteVerification
     ? { google: site.googleSiteVerification }

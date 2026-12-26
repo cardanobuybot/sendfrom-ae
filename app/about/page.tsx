@@ -1,11 +1,12 @@
+import { pageMetadata } from "@/lib/pageMetadata";
 import type { Metadata } from "next";
 import { site } from "@/config/site";
 
-export const metadata: Metadata = {
-  title: "About",
+export const metadata: Metadata = pageMetadata({
+  title: "About sendfrom.ae",
   description: `About ${site.name} — an independent English-language guide for UAE expats sending money home.`,
-  alternates: { canonical: `${site.url}/about` },
-};
+  url: `${site.url}/about`,
+});
 
 export default function Page() {
   return (

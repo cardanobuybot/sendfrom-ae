@@ -1,13 +1,14 @@
+import { pageMetadata } from "@/lib/pageMetadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { posts } from "@/config/blog";
 import { site } from "@/config/site";
 
-export const metadata: Metadata = {
-  title: "Blog",
+export const metadata: Metadata = pageMetadata({
+  title: "UAE Money Transfer Guides and Provider Comparisons",
   description: "Articles about sending money from the UAE — corridor guides, provider comparisons, and news.",
-  alternates: { canonical: `${site.url}/blog` },
-};
+  url: `${site.url}/blog`,
+});
 
 export default function BlogIndex() {
   return (

@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/pageMetadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/config/site";
@@ -12,20 +13,13 @@ import FAQ from "@/components/FAQ";
 import DataDisclaimer from "@/components/DataDisclaimer";
 import AuthorByline, { authorJsonLd } from "@/components/AuthorByline";
 
-export const metadata: Metadata = {
-  title: "Revolut in the UAE — status & what to expect",
-  description:
-    "Independent 2026 status page. Revolut has UAE Central Bank licences but is not yet open to residents. Launch expected late 2026.",
-  alternates: { canonical: `${site.url}/revolut` },
-  openGraph: {
-    title: `Revolut in the UAE — status & what to expect · ${site.name}`,
-    description:
-      "Independent 2026 status page. Revolut has CBUAE licences but is not yet open to UAE residents. Launch expected late 2026.",
-    url: `${site.url}/revolut`,
-    type: "article",
-    modifiedTime: revolutStatus.lastUpdated,
-  },
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Revolut in the UAE — Availability and Launch Updates",
+  description: "Check the dates and sources for Revolut’s UAE rollout, planned features and questions about availability for residents.",
+  url: `${site.url}/revolut`,
+  type: "article",
+  modifiedTime: revolutStatus.lastUpdated,
+});
 
 const pillarFaq = [
   {

@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/pageMetadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { providers } from "@/config/providers";
@@ -9,14 +10,11 @@ import FAQ from "@/components/FAQ";
 import DataDisclaimer from "@/components/DataDisclaimer";
 import { fetchMidRate } from "@/lib/mid-rate";
 
-export const metadata: Metadata = {
-  // Absolute — bypass the layout template so the browser tab reads
-  // exactly what the SEO brief asked for (under 60 chars including
-  // the "2026" tag).
-  title: { absolute: "Send Money from UAE: Compare Fees & Rates (2026)" },
-  description: site.description,
-  alternates: { canonical: site.url },
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Send Money from the UAE — Compare Fees and Rates",
+  description: "Compare money transfer fees, exchange rates and delivery options from the UAE to India, Pakistan and the Philippines. Read how each comparison works.",
+  url: site.url + "/",
+});
 
 // Homepage is a Server Component; refresh cached data every hour to
 // match the /api/mid-rate cache TTL.
@@ -162,7 +160,9 @@ export default async function Home() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "Organization",
+            "@type": "WebSite",
+            inLanguage: "en",
+            publisher: { "@type": "Organization", name: site.name, url: site.url },
             name: site.name,
             url: site.url,
             description: site.description,

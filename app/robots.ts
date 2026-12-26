@@ -24,14 +24,14 @@ export default function robots(): MetadataRoute.Robots {
     "PerplexityBot",
     "Perplexity-User",
     "Google-Extended",
+    "Applebot",
     "Applebot-Extended",
   ];
   return {
     rules: [
-      { userAgent: "*", allow: "/", disallow },
-      ...namedBots.map((userAgent) => ({ userAgent, allow: "/", disallow })),
+      { userAgent: "*", disallow, allow: "/" },
+      ...namedBots.map((userAgent) => ({ userAgent, disallow, allow: "/" })),
     ],
     sitemap: `${site.url}/sitemap.xml`,
-    host: site.url,
   };
 }

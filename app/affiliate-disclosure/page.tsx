@@ -1,11 +1,12 @@
+import { pageMetadata } from "@/lib/pageMetadata";
 import type { Metadata } from "next";
 import { site } from "@/config/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Affiliate disclosure",
   description: "Which links on sendfrom.ae are affiliate links, and how we handle them.",
-  alternates: { canonical: `${site.url}/affiliate-disclosure` },
-};
+  url: `${site.url}/affiliate-disclosure`,
+});
 
 export default function Page() {
   return (

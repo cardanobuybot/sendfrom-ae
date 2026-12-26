@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/pageMetadata";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { corridors, getCorridor } from "@/config/corridors";
@@ -9,16 +10,11 @@ import DataDisclaimer from "./DataDisclaimer";
 export function corridorMetadata(slug: string): Metadata {
   const c = getCorridor(slug);
   if (!c) return {};
-  return {
-    title: `Send money from the UAE to ${c.country}`,
-    description: `Best ways to send money from the UAE to ${c.country}: providers, fees, delivery methods and tips.`,
-    alternates: { canonical: `${site.url}/${c.slug}` },
-    openGraph: {
-      title: `Send money from the UAE to ${c.country} · ${site.name}`,
-      description: `Providers, fees, delivery methods and tips for the UAE → ${c.country} corridor.`,
-      url: `${site.url}/${c.slug}`,
-    },
-  };
+  return pageMetadata({
+    title: `Send Money from the UAE to ${c.country === "Philippines" ? "the " : ""}${c.country}`,
+    description: `Compare transfers from the UAE to ${c.country === "Philippines" ? "the " : ""}${c.country}, including fees, delivery methods and provider options for AED to ${c.currency}.`,
+    url: `${site.url}/${c.slug}`,
+  });
 }
 
 export default function CorridorPage({ slug }: { slug: string }) {

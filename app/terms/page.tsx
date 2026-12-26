@@ -1,11 +1,12 @@
+import { pageMetadata } from "@/lib/pageMetadata";
 import type { Metadata } from "next";
 import { site } from "@/config/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Terms of use",
   description: "Terms of use for sendfrom.ae — information site, not financial advice.",
-  alternates: { canonical: `${site.url}/terms` },
-};
+  url: `${site.url}/terms`,
+});
 
 export default function Page() {
   return (

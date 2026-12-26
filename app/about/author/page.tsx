@@ -1,18 +1,14 @@
+import { pageMetadata } from "@/lib/pageMetadata";
 import type { Metadata } from "next";
 import { author } from "@/config/author";
 import { site } from "@/config/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: `About the author — ${author.name}`,
   description: author.shortBio,
-  alternates: { canonical: author.fullUrl },
-  openGraph: {
-    title: `About the author — ${author.name} · ${site.name}`,
-    description: author.shortBio,
-    url: author.fullUrl,
-    type: "profile",
-  },
-};
+  url: author.fullUrl,
+  type: "profile",
+});
 
 export default function AuthorPage() {
   return (

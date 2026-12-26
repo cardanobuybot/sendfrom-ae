@@ -1,11 +1,12 @@
+import { pageMetadata } from "@/lib/pageMetadata";
 import type { Metadata } from "next";
 import { site } from "@/config/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "How we compare providers",
   description: "The methodology behind sendfrom.ae rankings — data sources, criteria, and update frequency.",
-  alternates: { canonical: `${site.url}/how-we-compare` },
-};
+  url: `${site.url}/how-we-compare`,
+});
 
 export default function Page() {
   return (

@@ -1,11 +1,12 @@
+import { pageMetadata } from "@/lib/pageMetadata";
 import type { Metadata } from "next";
 import { site } from "@/config/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Privacy policy",
-  description: "How sendfrom.ae handles data — short version: as little as possible.",
-  alternates: { canonical: `${site.url}/privacy` },
-};
+  description: "Read how sendfrom.ae handles personal information, analytics and cookies.",
+  url: `${site.url}/privacy`,
+});
 
 export default function Page() {
   return (

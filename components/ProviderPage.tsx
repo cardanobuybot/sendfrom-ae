@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/pageMetadata";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -30,16 +31,11 @@ const countryLabels: Record<string, string> = {
 export function providerMetadata(slug: string): Metadata {
   const p = getProvider(slug);
   if (!p) return {};
-  return {
-    title: `${p.name} — send money from the UAE`,
-    description: `${p.name} for UAE senders. ${p.tagline}`,
-    alternates: { canonical: `${site.url}/${p.slug}` },
-    openGraph: {
-      title: `${p.name} — send money from the UAE · ${site.name}`,
-      description: p.tagline,
-      url: `${site.url}/${p.slug}`,
-    },
-  };
+  return pageMetadata({
+    title: `${p.name} — Send Money from the UAE`,
+    description: `Compare ${p.name} transfer options from the UAE, including delivery methods, fees, exchange rates and provider sources.`,
+    url: `${site.url}/${p.slug}`,
+  });
 }
 
 export default function ProviderPage({ slug }: { slug: string }) {

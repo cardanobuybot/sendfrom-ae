@@ -1,13 +1,14 @@
+import { pageMetadata } from "@/lib/pageMetadata";
 import type { Metadata } from "next";
 import ComparisonTable from "@/components/ComparisonTable";
 import DataDisclaimer from "@/components/DataDisclaimer";
 import { site } from "@/config/site";
 
-export const metadata: Metadata = {
-  title: "Compare money-transfer providers from the UAE",
-  description: "Fees, exchange-rate markup, speed and delivery methods for the biggest UAE money-transfer providers, side by side.",
-  alternates: { canonical: `${site.url}/compare` },
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Compare UAE Money Transfer Providers",
+  description: "Compare transfer fees, exchange-rate markups and delivery methods from the UAE to India, Pakistan or the Philippines.",
+  url: `${site.url}/compare`,
+});
 
 export default function Page() {
   return (
